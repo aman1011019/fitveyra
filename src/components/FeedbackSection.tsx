@@ -53,6 +53,7 @@ const INITIAL_STATE: FeedbackFormState = {
 export function FeedbackSection() {
   const reduceMotion = useReducedMotion();
   const statusRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const web3FormsReady = isWeb3FormsConfigured();
   const [form, setForm] = useState<FeedbackFormState>(INITIAL_STATE);
@@ -132,6 +133,7 @@ export function FeedbackSection() {
     setStatus("success");
     setStatusMessage("Thank you! Your feedback has been submitted successfully.");
     setForm(INITIAL_STATE);
+    formRef.current?.reset();
     statusRef.current?.focus();
   };
 
@@ -216,6 +218,7 @@ export function FeedbackSection() {
           )}
 
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
             aria-labelledby="feedback-form-heading"
             noValidate
