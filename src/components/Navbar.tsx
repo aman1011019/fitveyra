@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 
@@ -9,6 +9,8 @@ const NAV_ITEMS = [
   { id: "demo", label: "Demo" },
   { id: "feedback", label: "Feedback" },
 ] as const;
+
+const TRACKED_SECTIONS = ["home", "experience", "features", "demo", "download", "feedback"] as const;
 
 export function Navbar({
   isDark,
@@ -22,11 +24,45 @@ export function Navbar({
   const [active, setActive] = useState<string>("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Deterministic, smooth scroll-spy that works accurately even for tall sections
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+
+    const updateOnScroll = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setScrolled(y > 20);
+
+      // If near the very bottom of the document, highlight Feedback
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+        setActive("feedback");
+        return;
+      }
+
+      const probe = 148;
+      let current: string = "home";
+      for (const id of TRACKED_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probe) {
+          current = id;
+        }
+      }
+      setActive(current === "download" ? "demo" : current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateOnScroll);
+    };
+
+    updateOnScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -38,35 +74,49 @@ export function Navbar({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (!sections.length) return;
+  const scrollToSection = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+      e.preventDefault();
+      setMenuOpen(false);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActive(visible[0].target.id);
+      if (id !== "download") {
+        setActive(id);
+      }
+
+      const performScroll = () => {
+        if (id === "home") {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+          window.history.replaceState(null, "", "#home");
+          return;
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
-    );
 
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+        const target = document.getElementById(id);
+        if (!target) return;
 
-  const closeMenu = () => setMenuOpen(false);
+        // Section padding (pt-20 sm:pt-24) provides clean spacing below the 64px fixed navbar
+        const navOffset = 16;
+        const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
+        window.scrollTo({
+          top: targetTop,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+        window.history.replaceState(null, "", `#${id}`);
+      };
+
+      // Defer one frame if mobile menu was open so layout settles before measuring
+      window.requestAnimationFrame(performScroll);
+    },
+    [reduceMotion],
+  );
 
   return (
     <motion.header
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
+      transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "fv-glass border-x-0 border-t-0 shadow-[0_8px_32px_rgba(0,0,0,0.14)]"
@@ -77,7 +127,7 @@ export function Navbar({
         {/* Brand */}
         <a
           href="#home"
-          onClick={closeMenu}
+          onClick={(e) => scrollToSection(e, "home")}
           className="group flex items-center gap-2.5 rounded-xl pr-2 transition-opacity hover:opacity-90"
         >
           <span className="fv-logo-tile flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1">
@@ -102,8 +152,9 @@ export function Navbar({
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative px-4 py-2 text-[15px] font-medium transition-colors ${
+                className={`relative px-4 py-2 text-[15px] font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-[var(--fv-text)]"
                     : "text-[var(--fv-muted)] hover:text-[var(--fv-text)]"
@@ -114,7 +165,7 @@ export function Navbar({
                   <motion.span
                     layoutId="nav-active-underline"
                     className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[#FF5911]"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 36 }}
                   />
                 )}
               </a>
@@ -129,14 +180,15 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] text-[var(--fv-text)] transition-all hover:scale-105 hover:border-[#FF5911]/50"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] text-[var(--fv-text)] transition-all duration-200 hover:scale-105 hover:border-[#FF5911]/50"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <a
             href="#download"
-            className="hidden h-10 items-center gap-2 rounded-full bg-[#FF5911] px-4 text-[13px] font-semibold tracking-wide text-white transition-all hover:scale-[1.03] hover:bg-[#E64C09] active:scale-[0.98] sm:inline-flex"
+            onClick={(e) => scrollToSection(e, "download")}
+            className="hidden h-10 items-center gap-2 rounded-full bg-[#FF5911] px-4 text-[13px] font-semibold tracking-wide text-white transition-all duration-200 hover:scale-[1.03] hover:bg-[#E64C09] active:scale-[0.98] sm:inline-flex"
           >
             <Download className="h-4 w-4" />
             Download App
@@ -160,10 +212,10 @@ export function Navbar({
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             className="mx-4 mb-4 rounded-2xl border border-[var(--fv-line)] bg-[var(--fv-surface)] p-4 shadow-2xl md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1.5">
@@ -173,7 +225,7 @@ export function Navbar({
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={closeMenu}
+                    onClick={(e) => scrollToSection(e, item.id)}
                     aria-current={isActive ? "true" : undefined}
                     className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-[16px] font-medium transition-colors ${
                       isActive
@@ -188,7 +240,7 @@ export function Navbar({
               })}
               <a
                 href="#download"
-                onClick={closeMenu}
+                onClick={(e) => scrollToSection(e, "download")}
                 className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF5911] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#E64C09]"
               >
                 <Download className="h-4 w-4" />

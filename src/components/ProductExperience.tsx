@@ -10,7 +10,7 @@ export function ProductExperience() {
   const active = PRODUCT_SCREENS[selectedIdx];
 
   return (
-    <section id="experience" className="relative py-20 sm:py-28">
+    <section id="experience" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -111,7 +111,6 @@ export function ProductExperience() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={reduceMotion ? undefined : { opacity: 0, scale: 1.02 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
-                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
                   />

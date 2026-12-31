@@ -16,7 +16,7 @@ export function FeatureShowcase() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="features" className="relative py-20 sm:py-28">
+    <section id="features" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-6xl space-y-24 px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <motion.div
@@ -84,7 +84,6 @@ export function FeatureShowcase() {
                   <img
                     src="/assets/screens/workout.png"
                     alt="FitVeyra Movement library screen showing guided workout and difficulty filters"
-                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
@@ -114,7 +113,6 @@ export function FeatureShowcase() {
                     <img
                       src="/assets/screens/coach.png"
                       alt="FitVeyra Coach interface with specialist role pills and sample questions"
-                      loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
@@ -219,7 +217,6 @@ export function FeatureShowcase() {
                   <img
                     src="/assets/screens/scan.png"
                     alt="FitVeyra Nutrition Today dashboard showing macro rings and meal logging"
-                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
@@ -244,7 +241,6 @@ export function FeatureShowcase() {
                   <img
                     src="/assets/screens/pose.png"
                     alt="FitVeyra Movement tracking screen with explicit consent gate and exercise chips"
-                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
@@ -323,7 +319,6 @@ export function FeatureShowcase() {
                   <img
                     src="/assets/screens/community.png"
                     alt="FitVeyra Community screen with Friends, Groups, Challenges, and Leaderboard tabs"
-                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
@@ -349,7 +344,6 @@ export function FeatureShowcase() {
                     <img
                       src="/assets/screens/analytics.png"
                       alt="FitVeyra Progress analytics screen displaying Today, This week, and This month reports"
-                      loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
