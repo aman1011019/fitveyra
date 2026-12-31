@@ -1,7 +1,6 @@
 export interface FeedbackSubmission {
   name: string;
   email: string;
-  expectReply: boolean;
   category: string;
   screen: string;
   deviceModel: string;
@@ -48,18 +47,19 @@ export async function submitFitVeyraFeedback(
     };
   }
 
+  const trimmedName = input.name.trim();
   const trimmedEmail = input.email.trim();
   const trimmedMessage = input.message.trim();
 
-  if (input.expectReply && !trimmedEmail) {
+  if (!trimmedName) {
     return {
       ok: false,
       reason: "validation_error",
-      errorMessage: "Please enter your email address if you requested a reply.",
+      errorMessage: "Please enter your name.",
     };
   }
 
-  if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+  if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
     return {
       ok: false,
       reason: "validation_error",
@@ -81,11 +81,12 @@ export async function submitFitVeyraFeedback(
   const payload: Record<string, string | boolean> = {
     access_key: accessKey,
     subject,
-    from_name: input.name.trim() || "FitVeyra Website Visitor",
+    from_name: trimmedName,
+    email: trimmedEmail,
+    replyto: trimmedEmail,
     botcheck: input.botcheck,
-    Name: input.name.trim() || "Not provided",
-    Email: trimmedEmail || "Not provided",
-    "Reply Requested": input.expectReply ? "Yes" : "No",
+    Name: trimmedName,
+    Email: trimmedEmail,
     Category: input.category,
     "Application Screen": input.screen,
     "Device Model": input.deviceModel.trim() || "Not provided",
@@ -96,11 +97,6 @@ export async function submitFitVeyraFeedback(
     "Feedback Message": trimmedMessage,
     "Submission Timestamp (UTC)": timestamp,
   };
-
-  if (trimmedEmail) {
-    payload.email = trimmedEmail;
-    payload.replyto = trimmedEmail;
-  }
 
   try {
     const response = await fetch(WEB3FORMS_ENDPOINT, {

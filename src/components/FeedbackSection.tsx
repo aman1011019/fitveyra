@@ -23,7 +23,6 @@ import {
 type FeedbackFormState = {
   name: string;
   email: string;
-  expectReply: boolean;
   category: string;
   screen: string;
   deviceModel: string;
@@ -38,7 +37,6 @@ type FeedbackFormState = {
 const INITIAL_STATE: FeedbackFormState = {
   name: "",
   email: "",
-  expectReply: false,
   category: FEEDBACK_CATEGORIES[0],
   screen: "Home",
   deviceModel: "",
@@ -87,15 +85,16 @@ export function FeedbackSection() {
       return;
     }
 
+    const trimmedName = form.name.trim();
     const trimmedEmail = form.email.trim();
     const trimmedMessage = form.message.trim();
 
-    if (form.expectReply && !trimmedEmail) {
-      setValidationError("Please enter your email address if you requested a reply.");
+    if (!trimmedName) {
+      setValidationError("Please enter your name.");
       return;
     }
 
-    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setValidationError("Please enter a valid email address.");
       return;
     }
@@ -109,7 +108,6 @@ export function FeedbackSection() {
     const result = await submitFitVeyraFeedback({
       name: form.name,
       email: form.email,
-      expectReply: form.expectReply,
       category: form.category,
       screen: form.screen,
       deviceModel: form.deviceModel,
@@ -164,7 +162,6 @@ export function FeedbackSection() {
           transition={{ duration: 0.55, delay: 0.06 }}
           className="fv-surface rounded-[28px] p-6 shadow-[var(--fv-shadow)] sm:p-8 lg:p-10"
         >
-          {/* Missing Web3Forms key configuration banner */}
           {!web3FormsReady && (
             <div
               role="note"
@@ -185,7 +182,6 @@ export function FeedbackSection() {
             </div>
           )}
 
-          {/* Submission status banner */}
           {(status === "success" || status === "error") && (
             <div
               ref={statusRef}
@@ -242,19 +238,20 @@ export function FeedbackSection() {
               />
             </div>
 
-            {/* Name & Email */}
+            {/* Name & Email (Compulsory) */}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label
                   htmlFor="fb-name"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  Name <span className="font-normal text-[var(--fv-muted)]">(optional)</span>
+                  Name <span className="text-[#FF5911]">*</span>
                 </label>
                 <input
                   id="fb-name"
                   name="name"
                   type="text"
+                  required
                   maxLength={100}
                   autoComplete="name"
                   placeholder="Your name"
@@ -262,6 +259,10 @@ export function FeedbackSection() {
                   onChange={(e) => updateField("name", e.target.value)}
                   className="fv-input"
                 />
+                <span className="fv-field-error">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                  Please enter your name.
+                </span>
               </div>
 
               <div className="space-y-2">
@@ -269,16 +270,13 @@ export function FeedbackSection() {
                   htmlFor="fb-email"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  Email{" "}
-                  <span className="font-normal text-[var(--fv-muted)]">
-                    {form.expectReply ? "(required for reply)" : "(optional)"}
-                  </span>
+                  Email <span className="text-[#FF5911]">*</span>
                 </label>
                 <input
                   id="fb-email"
                   name="email"
                   type="email"
-                  required={form.expectReply}
+                  required
                   maxLength={160}
                   autoComplete="email"
                   autoCorrect="off"
@@ -295,16 +293,6 @@ export function FeedbackSection() {
                 </span>
               </div>
             </div>
-
-            <label className="flex cursor-pointer items-center gap-3 text-[13px] text-[var(--fv-muted)]">
-              <input
-                type="checkbox"
-                checked={form.expectReply}
-                onChange={(e) => updateField("expectReply", e.target.checked)}
-                className="h-4 w-4 shrink-0 rounded accent-[#FF5911]"
-              />
-              <span>I would like a reply from FitVeyra support (requires email).</span>
-            </label>
 
             {/* Category, Application Section, Severity */}
             <div className="grid gap-4 sm:grid-cols-3">
