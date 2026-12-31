@@ -1,4 +1,4 @@
-// Real FitVeyra schematic joint keyframes (adapted from apps/mobile/src/lib/motions.ts).
+// Real FitVeyra schematic joint keyframes (from apps/mobile/src/lib/motions.ts).
 // Presentation geometry only — not live camera pose inference.
 export type Pose = [number, number][];
 
@@ -111,6 +111,86 @@ export const DEMO_EXERCISES: DemoExercise[] = [
   },
 ];
 
+export type ProductScreenItem = {
+  id: "home" | "workout" | "coach" | "scan" | "community" | "progress";
+  label: string;
+  eyebrow: string;
+  title: string;
+  caption: string;
+  screenshot: string;
+  alt: string;
+  highlights: string[];
+};
+
+export const PRODUCT_SCREENS: ProductScreenItem[] = [
+  {
+    id: "home",
+    label: "Home",
+    eyebrow: "Daily Command",
+    title: "Your routine at a single glance.",
+    caption:
+      "Start today's personalized session in one tap, check your week's consistency, and jump straight into Coach or Community.",
+    screenshot: "/assets/screens/home.png",
+    alt: "FitVeyra Android Home screen showing Today's Movement, Start today's session button, and Your week metrics",
+    highlights: ["5-move daily session", "Weekly active days", "Bottom tab navigation"],
+  },
+  {
+    id: "workout",
+    label: "Workout",
+    eyebrow: "Movement Library",
+    title: "Equipment-free moves with clear cues.",
+    caption:
+      "Search 14+ bodyweight exercises, filter by difficulty or focus area, and follow step-by-step posture tips even when offline.",
+    screenshot: "/assets/screens/workout.png",
+    alt: "FitVeyra Movement library screen with guided workout launcher, search box, and category chips",
+    highlights: ["Strength, Core, Cardio, Mobility", "Difficulty levels", "Offline access"],
+  },
+  {
+    id: "coach",
+    label: "Coach",
+    eyebrow: "Multi-Role Guidance",
+    title: "Calm answers across training and food.",
+    caption:
+      "Route questions automatically across Fitness Coach, Nutrition, Motivation, Analytics, and a built-in safety reviewer.",
+    screenshot: "/assets/screens/coach.png",
+    alt: "FitVeyra Coach screen with role selector pills and suggested training questions",
+    highlights: ["Auto specialist routing", "Quick starter prompts", "Safety-reviewed answers"],
+  },
+  {
+    id: "scan",
+    label: "Scan",
+    eyebrow: "Nutrition & Water",
+    title: "Meals and hydration, never rigid.",
+    caption:
+      "Log food by camera or quick search with transparent estimates you always control, alongside daily macro rings and water intake.",
+    screenshot: "/assets/screens/scan.png",
+    alt: "FitVeyra Nutrition screen displaying Today macro rings, Scan & log, and Food diary tabs",
+    highlights: ["Calories & macro rings", "Editable food estimates", "Food diary history"],
+  },
+  {
+    id: "community",
+    label: "Community",
+    eyebrow: "Social Accountability",
+    title: "Grow stronger with people you invite.",
+    caption:
+      "Connect through private friend codes or QR scans, join Duo or College groups, check in on daily challenges, and keep private stats private.",
+    screenshot: "/assets/screens/community.png",
+    alt: "FitVeyra Community screen with Friends, Groups, Challenges, and Leaderboard tabs",
+    highlights: ["QR & friend invite codes", "Duo & group challenges", "Friends leaderboards"],
+  },
+  {
+    id: "progress",
+    label: "Progress",
+    eyebrow: "Honest Analytics",
+    title: "Built strictly from your real logs.",
+    caption:
+      "Review Today, This week, and This month across sessions, active minutes, average calories, and synced points—with zero inflated numbers.",
+    screenshot: "/assets/screens/analytics.png",
+    alt: "FitVeyra Progress analytics screen showing sessions, time moving, average calories, and points",
+    highlights: ["Local + synced records", "Streak & consistency tracking", "Daily, weekly, monthly views"],
+  },
+];
+
 export type CoachPrompt = {
   id: string;
   question: string;
@@ -126,31 +206,31 @@ export const COACH_PROMPTS: CoachPrompt[] = [
     role: "Fitness Coach",
     response:
       "Start with a 5-move bodyweight flow (~11 min): Standing march to warm up, Wall push-ups (2×8), Bodyweight squats (2×10), Glute bridges (2×10), and a Standing calf stretch. Keep reps controlled and pause whenever you need.",
-    note: "Demo response · Real app personalizes from your profile & history.",
+    note: "Simulated demo response · Real app personalizes from your profile & history.",
   },
   {
     id: "beginner",
     question: "Suggest a beginner workout.",
     role: "Fitness Coach",
     response:
-      "Try 3 sessions this week with zero equipment: 2 sets each of wall push-ups, chair or bodyweight squats, glute bridges, and 20-second holds. Rest 45–60 seconds between sets and stop immediately if anything feels sharp or painful.",
-    note: "Demo response · Real app respects your limitations & rest pace.",
+      "Try 3 sessions this week with zero equipment: 2 sets each of wall push-ups, chair or bodyweight squats, glute bridges, and 20-second holds. Rest 45–60 seconds between sets and stop if anything feels sharp or painful.",
+    note: "Simulated demo response · Real app respects your limitations & rest pace.",
   },
   {
     id: "consistency",
     question: "Help me improve consistency.",
     role: "Motivation",
     response:
-      "Pick a repeatable anchor—like right after morning tea or before dinner—and aim for one 10-minute session instead of perfection. FitVeyra tracks your Mon–Sun calendar and rewards 3+ workout days with weekly consistency progress.",
-    note: "Demo response · Streaks reflect saved workout days only.",
+      "Anchor a short 10-minute session to an existing daily habit—like right after morning tea—instead of aiming for perfection. FitVeyra tracks your Mon–Sun calendar and rewards steady active days.",
+    note: "Simulated demo response · Streaks reflect saved workout days only.",
   },
   {
     id: "nutrition",
     question: "How can I improve my nutrition?",
     role: "Nutrition",
     response:
-      "Focus on balanced plates you can actually sustain: pair protein (eggs, dal, paneer, curd, or chicken) with complex carbs (roti, rice, oats) and fiber, and log water steadily toward your daily goal. Every food estimate stays editable before you save.",
-    note: "Demo response · Camera estimates in the app are always user-reviewed.",
+      "Build simple balanced plates: pair protein (eggs, dal, paneer, curd, or chicken) with whole carbs (roti, rice, oats) and fiber, and log water steadily. Every food estimate stays editable before you save.",
+    note: "Simulated demo response · Camera estimates in the app are always user-reviewed.",
   },
 ];
 
@@ -207,19 +287,19 @@ export const DEMO_WEEKLY_ACTIVITY = [
 ];
 
 export const FEEDBACK_CATEGORIES = [
-  "Application lag",
-  "App crash",
+  "App performance",
+  "Application crash",
   "Google sign-in",
-  "Email sign-in",
-  "Password reset",
-  "Camera tracking",
-  "Video call",
+  "Email authentication",
+  "Password recovery",
+  "Camera movement tracking",
+  "Video calls",
   "Workout tracking",
   "Nutrition scanner",
-  "Water intake",
+  "Water tracking",
   "Community",
   "Notifications",
-  "UI and design",
+  "User interface",
   "Feature request",
   "Other",
 ] as const;
@@ -238,6 +318,7 @@ export const AFFECTED_SCREENS = [
   "Coach",
   "Scan",
   "Community",
+  "Progress",
   "Profile",
   "Other",
 ] as const;
@@ -248,148 +329,6 @@ export const SEVERITY_LEVELS = [
   "Major",
   "Critical",
 ] as const;
-
-export const FEATURE_ITEMS = [
-  {
-    id: "workouts",
-    eyebrow: "TRAINING ENGINE",
-    title: "Personalized Workouts",
-    summary:
-      "Equipment-free routines tailored to your experience level, schedule, and comfort—ready to run offline with step-by-step form cues.",
-    points: [
-      "Daily recommendations matched to your pace and limitations",
-      "Animated schematic exercise demonstrations with replay & speed controls",
-      "Live workout timer, repetitions, sets, and rest guidance",
-      "Persistent offline session drafts and saved workout history",
-    ],
-    screenshot: "/assets/screens/workout.png",
-    alt: "FitVeyra Movement library screen showing guided bodyweight exercises and search filters",
-    badge: "Offline-ready",
-    layout: "media-right" as const,
-  },
-  {
-    id: "coach",
-    eyebrow: "GUIDED COACHING",
-    title: "Coach",
-    summary:
-      "One calm conversation covering training plans, nutrition choices, motivation, and weekly progress—routed across specialized coaching roles.",
-    points: [
-      "Personalized fitness guidance anchored to your profile",
-      "Practical training recommendations for home or student budgets",
-      "Nutrition assistance and habit-building ideas",
-      "Progress insights paired with a health-safety review layer",
-    ],
-    screenshot: "/assets/screens/workout.png",
-    alt: "FitVeyra guided workout and movement library screen",
-    badge: "6-role routing",
-    visualType: "coach-mock" as const,
-    layout: "media-left" as const,
-  },
-  {
-    id: "nutrition",
-    eyebrow: "NUTRITION & HYDRATION",
-    title: "Smart Nutrition",
-    summary:
-      "Simple, judgment-free meal logging with camera food estimates you always review and edit before saving—plus everyday hydration tracking.",
-    points: [
-      "Food image scanning with transparent, editable estimates",
-      "Estimated calories per meal and daily target progress",
-      "Protein, carbohydrates, and fats tracked in clean macro rings",
-      "Quick water intake tracking (+250 / +500 ml) and full meal diary",
-    ],
-    screenshot: "/assets/screens/scan.png",
-    alt: "FitVeyra Nutrition screen displaying Today macro rings, meal logging, and Food diary tabs",
-    badge: "Editable estimates",
-    layout: "media-right" as const,
-  },
-  {
-    id: "movement",
-    eyebrow: "ON-DEVICE CAMERA",
-    title: "Movement Tracking",
-    summary:
-      "Optional camera-assisted exercise tracking that stays private on your Android device—frames are processed locally and never uploaded.",
-    points: [
-      "Explicit consent gate before your camera ever turns on",
-      "Repetition estimation for Squat, Pushup, Lunge, Plank, and Jumping Jacks",
-      "On-device posture and tempo awareness cues",
-      "Zero cloud video storage—frames remain on your phone",
-    ],
-    screenshot: "/assets/screens/pose.png",
-    alt: "FitVeyra Movement tracking screen with privacy notice and exercise selector",
-    badge: "On-device privacy",
-    layout: "media-left" as const,
-  },
-  {
-    id: "community",
-    eyebrow: "SOCIAL FITNESS",
-    title: "Community",
-    summary:
-      "Stay consistent with friends you trust. Connect via private invite codes or QR, join Duo or College groups, and climb capped leaderboards together.",
-    points: [
-      "Friend connections via personal invite codes and QR scanning",
-      "Duo, small group, and college workout groups",
-      "Shared daily challenges with server-validated points",
-      "Friends, group, and community leaderboards with private health stats",
-    ],
-    screenshot: "/assets/screens/community.png",
-    alt: "FitVeyra Community screen with Friends, Groups, Challenges, and Leaderboard tabs",
-    badge: "Private by default",
-    layout: "media-right" as const,
-  },
-  {
-    id: "live",
-    eyebrow: "LIVEKIT WORKOUT STUDIO",
-    title: "Live Workout",
-    summary:
-      "Train together remotely with real-time video calls powered by LiveKit right inside FitVeyra Workout Studio—for Solo, Duo, Group, or College sessions.",
-    points: [
-      "LiveKit-powered audio & video workout rooms with adaptive quality",
-      "Direct session invitations sent to connected friends",
-      "Synchronized workout phases (Ready, Warm-up, Active, Rest, Complete)",
-      "Camera and microphone controls designed for smooth remote sessions",
-    ],
-    screenshot: null,
-    alt: "FitVeyra LiveKit-powered Live Workout Studio interface preview",
-    badge: "LiveKit powered",
-    visualType: "live-mock" as const,
-    layout: "media-left" as const,
-  },
-  {
-    id: "activity",
-    eyebrow: "DAILY MOVEMENT",
-    title: "Activity Tracking",
-    summary:
-      "Every walk counts. Track daily steps, estimated calories burned, and active minutes in one glanceable dashboard right from your Home rings.",
-    points: [
-      "Daily walking steps with native step sensor and manual walk logging",
-      "Estimated calories burned from your movement and workouts",
-      "Active minutes combined across walks and completed sessions",
-      "Daily progress rings synced directly to the Home screen",
-    ],
-    screenshot: null,
-    alt: "FitVeyra daily activity tracking rings preview",
-    badge: "Daily rings",
-    visualType: "activity-mock" as const,
-    layout: "media-right" as const,
-  },
-  {
-    id: "analytics",
-    eyebrow: "MOMENTUM & HISTORY",
-    title: "Progress Analytics",
-    summary:
-      "Honest summaries built strictly from your recorded sessions and meals—helping you spot real momentum instead of vanity scores.",
-    points: [
-      "Daily, weekly, and monthly activity breakdowns",
-      "Saved workout history with Mon–Sun completion calendar",
-      "Current and longest streak tracking",
-      "Weekly consistency percentage compared against last week",
-    ],
-    screenshot: "/assets/screens/analytics.png",
-    alt: "FitVeyra Progress analytics screen showing Today, This week, and This month breakdowns",
-    badge: "Real records only",
-    layout: "media-left" as const,
-  },
-];
 
 export const SITE_CONFIG = {
   apkUrl: (

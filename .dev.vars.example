@@ -1,5 +1,0 @@
-# Local development secrets for Cloudflare Pages Functions (`npm run pages:dev`).
-# DO NOT commit real values. In production, configure these as Cloudflare Pages secrets.
-RESEND_API_KEY=re_your_api_key_here
-FITVEYRA_SUPPORT_EMAIL=support@yourdomain.com
-FITVEYRA_FROM_EMAIL=feedback@yourdomain.com

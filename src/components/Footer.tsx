@@ -21,7 +21,6 @@ export function Footer() {
     <footer className="border-t border-[var(--fv-line)] bg-[var(--fv-surface)]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Brand */}
           <div className="space-y-4 md:col-span-5">
             <a href="#home" className="inline-flex items-center gap-3">
               <span className="fv-logo-tile flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl p-1">
@@ -37,9 +36,12 @@ export function Footer() {
                 Fit<span className="text-[#FF5911]">V</span>eyra
               </span>
             </a>
+            <p className="fv-caption max-w-sm font-medium text-[var(--fv-text)]">
+              Train Together. Grow Together. Become Stronger.
+            </p>
             <p className="fv-caption max-w-sm leading-relaxed text-[var(--fv-muted)]">
-              Your Android space for personalized movement, smart nutrition estimates, on-device
-              tracking, live workout sessions, and shared progress.
+              One Android space for personalized workouts, nutrition estimates, camera movement
+              guidance, community challenges, and progress analytics.
             </p>
             {SITE_CONFIG.supportEmail && (
               <a
@@ -52,16 +54,15 @@ export function Footer() {
             )}
           </div>
 
-          {/* Navigation */}
           <div className="space-y-3 md:col-span-3">
             <p className="fv-caption font-bold tracking-wider text-[var(--fv-text)] uppercase">
-              Explore
+              Navigate
             </p>
             <ul className="space-y-2">
               {[
-                { label: "Download App", href: "#download" },
+                { label: "Download Application", href: "#download" },
                 { label: "Features", href: "#features" },
-                { label: "Interactive Demo", href: "#experience" },
+                { label: "Interactive Demo", href: "#demo" },
                 { label: "Feedback", href: "#feedback" },
               ].map((link) => (
                 <li key={link.href}>
@@ -76,10 +77,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Legal & Release */}
           <div className="space-y-3 md:col-span-4">
             <p className="fv-caption font-bold tracking-wider text-[var(--fv-text)] uppercase">
-              Information
+              Legal &amp; Support
             </p>
             <ul className="space-y-2">
               <li>
@@ -100,9 +100,17 @@ export function Footer() {
                   Terms of Use
                 </button>
               </li>
+              <li>
+                <a
+                  href="#feedback"
+                  className="fv-caption text-[var(--fv-muted)] transition-colors hover:text-[#FF5911]"
+                >
+                  Send Support Feedback
+                </a>
+              </li>
             </ul>
             <p className="fv-caption pt-2 text-[var(--fv-muted)]">
-              Current Android release target: v{SITE_CONFIG.appVersion}
+              Android APK v{SITE_CONFIG.appVersion}
             </p>
           </div>
         </div>
@@ -112,12 +120,11 @@ export function Footer() {
             © {new Date().getFullYear()} FitVeyra. All rights reserved.
           </p>
           <p className="fv-caption text-[var(--fv-muted)]">
-            Move Better. Live Stronger. Grow Together.
+            Train Together. Grow Together. Become Stronger.
           </p>
         </div>
       </div>
 
-      {/* Native accessible modal dialog for Privacy & Terms */}
       <dialog
         ref={dialogRef}
         onClick={(e) => {
@@ -146,15 +153,14 @@ export function Footer() {
               frames, or Google login credentials.
             </p>
             <p>
-              When you submit the Feedback form, the information you explicitly enter (and any
-              optional screenshot you attach) is transmitted securely to a Cloudflare Pages Function
-              and delivered via Resend directly to the FitVeyra support inbox solely to review and
-              respond to your feedback.
+              When you submit the Feedback form, only the details you explicitly enter are sent via
+              Web3Forms to the configured FitVeyra support inbox for product support and
+              improvements. Nothing is published publicly on the website.
             </p>
             <p>
-              The interactive app preview runs entirely in your browser using sample demonstration
-              data. Your light/dark theme preference is stored locally in your browser&apos;s
-              <code className="mx-1 rounded bg-[var(--fv-surface-alt)] px-1 py-0.5 text-[var(--fv-text)]">
+              The interactive preview runs strictly in your browser using sample demonstration
+              data. Your light/dark theme choice is stored locally in{" "}
+              <code className="rounded bg-[var(--fv-surface-alt)] px-1 py-0.5 text-[var(--fv-text)]">
                 localStorage
               </code>
               .
@@ -167,7 +173,7 @@ export function Footer() {
               and optional movement cues. It is not medical advice, diagnosis, or treatment.
             </p>
             <p>
-              Interactive demos shown on this website are illustrative frontend previews and do not
+              Interactive demos shown on this website are simulated frontend previews and do not
               represent live AI coaching, real sensor tracking, or saved user progress.
             </p>
             <p>
@@ -181,7 +187,7 @@ export function Footer() {
           <button
             type="button"
             onClick={closeLegal}
-            className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-[#FF5911] px-6 text-[12px] font-semibold text-white hover:bg-[#E64C09]"
+            className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-[#FF5911] px-6 text-[13px] font-semibold text-white hover:bg-[#E64C09]"
           >
             Close
           </button>

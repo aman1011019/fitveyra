@@ -1,332 +1,396 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  Activity,
+  Camera,
   CheckCircle2,
-  Droplets,
-  Flame,
-  Footprints,
-  Mic,
-  MicOff,
+  Dumbbell,
+  Salad,
+  ShieldCheck,
   Sparkles,
   Users,
   Video,
-  Zap,
 } from "lucide-react";
-import { FEATURE_ITEMS } from "../data/fitveyraData";
 import { PhoneFrame } from "./PhoneFrame";
-
-function CoachFeatureMock() {
-  return (
-    <PhoneFrame label="FitVeyra Coach feature preview">
-      <div className="space-y-3 bg-[#1E1E1E] px-3.5 pt-3 pb-4 text-[#F6F6F6]">
-        <div>
-          <p className="text-[8px] font-bold tracking-[0.14em] text-[#A5A5A5] uppercase">
-            Your Coach
-          </p>
-          <p className="text-[16px] font-bold text-white">Let&apos;s work it out.</p>
-          <p className="text-[9px] text-[#A5A5A5]">
-            Training, nutrition, motivation, and progress in one chat.
-          </p>
-        </div>
-
-        <div className="flex gap-1.5 overflow-hidden text-[8px] font-semibold">
-          <span className="rounded-full bg-[#F6F6F6] px-2.5 py-1 text-[#1E1E1E]">Auto</span>
-          <span className="rounded-full border border-white/10 bg-[#262626] px-2.5 py-1 text-[#A5A5A5]">
-            Fitness
-          </span>
-          <span className="rounded-full border border-white/10 bg-[#262626] px-2.5 py-1 text-[#A5A5A5]">
-            Nutrition
-          </span>
-          <span className="rounded-full border border-white/10 bg-[#262626] px-2.5 py-1 text-[#A5A5A5]">
-            Safety
-          </span>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#262626] p-3">
-          <div className="mb-1.5 flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF5911]/15 text-[#FF5911]">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-[10px] font-bold text-white">FitVeyra Coach</span>
-          </div>
-          <p className="text-[9px] leading-relaxed text-[#A5A5A5]">
-            Every question routes to the right specialist with a separate health-safety review
-            layer so guidance stays calm and practical.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#FF5911] px-3 py-2 text-[9px] font-medium text-white">
-            Build me a beginner home routine with no equipment.
-          </div>
-          <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-white/10 bg-[#262626] px-3 py-2 text-[9px] leading-relaxed text-[#F6F6F6]">
-            Try 5 moves today: Standing march, Wall push-ups, Bodyweight squats, Glute bridges,
-            and Calf stretch. Rest 45 seconds between sets.
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#262626] px-3 py-2 text-[9px] text-[#A5A5A5]">
-          <span>Ask your coach anything...</span>
-          <span className="rounded-full bg-[#FF5911] px-2 py-0.5 text-[8px] font-bold text-white">
-            Send
-          </span>
-        </div>
-      </div>
-    </PhoneFrame>
-  );
-}
-
-function LiveStudioFeatureMock() {
-  return (
-    <PhoneFrame label="FitVeyra LiveKit Workout Studio preview">
-      <div className="space-y-3 bg-[#1E1E1E] px-3.5 pt-3 pb-4 text-[#F6F6F6]">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[8px] font-bold tracking-[0.14em] text-[#FF5911] uppercase">
-              LiveKit Studio
-            </p>
-            <p className="text-[15px] font-bold text-white">Duo Workout Room</p>
-          </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#22C55E]/15 px-2 py-0.5 text-[8px] font-bold text-[#22C55E]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-            ACTIVE
-          </span>
-        </div>
-
-        {/* Two video tiles */}
-        <div className="grid grid-cols-2 gap-2">
-          <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-[#FF5911]/40 bg-gradient-to-br from-[#2B2B2B] to-[#1A1A1A] p-2.5">
-            <span className="w-fit rounded-full bg-black/55 px-2 py-0.5 text-[7.5px] font-semibold text-white">
-              You
-            </span>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5911]/20 ring-2 ring-[#FF5911]/50">
-              <Video className="h-5 w-5 text-[#FF5911]" />
-            </div>
-            <div className="flex items-center justify-between text-[7.5px] text-[#A5A5A5]">
-              <span>Set 2 / 2</span>
-              <Mic className="h-3 w-3 text-[#22C55E]" />
-            </div>
-          </div>
-
-          <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#262626] to-[#191919] p-2.5">
-            <span className="w-fit rounded-full bg-black/55 px-2 py-0.5 text-[7.5px] font-semibold text-white">
-              Aarav M.
-            </span>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
-              <Users className="h-5 w-5 text-[#F6F6F6]" />
-            </div>
-            <div className="flex items-center justify-between text-[7.5px] text-[#A5A5A5]">
-              <span>Joined</span>
-              <MicOff className="h-3 w-3 text-[#A5A5A5]" />
-            </div>
-          </div>
-        </div>
-
-        {/* Synchronized phase bar */}
-        <div className="rounded-2xl border border-white/10 bg-[#262626] p-3">
-          <div className="mb-1.5 flex items-center justify-between text-[9px]">
-            <span className="font-bold text-white">Bodyweight squat</span>
-            <span className="font-bold tabular-nums text-[#FF5911]">00:34</span>
-          </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-2/3 rounded-full bg-[#FF5911]" />
-          </div>
-          <p className="mt-1.5 text-[8px] text-[#A5A5A5]">
-            Modes: Solo · Duo · Group · College · Adaptive quality
-          </p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-1.5 text-[8px] font-semibold">
-          <div className="rounded-xl border border-white/10 bg-[#262626] py-2 text-center text-white">
-            Mic
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#262626] py-2 text-center text-white">
-            Camera
-          </div>
-          <div className="rounded-xl bg-[#EF4444]/90 py-2 text-center text-white">
-            Leave
-          </div>
-        </div>
-      </div>
-    </PhoneFrame>
-  );
-}
-
-function ActivityFeatureMock() {
-  const days = [
-    { d: "M", h: 52 },
-    { d: "T", h: 74 },
-    { d: "W", h: 42 },
-    { d: "T", h: 68 },
-    { d: "F", h: 88 },
-    { d: "S", h: 55 },
-    { d: "S", h: 32 },
-  ];
-
-  return (
-    <PhoneFrame label="FitVeyra Activity Tracking preview">
-      <div className="space-y-3 bg-[#1E1E1E] px-3.5 pt-3 pb-4 text-[#F6F6F6]">
-        <div>
-          <p className="text-[8px] font-bold tracking-[0.14em] text-[#A5A5A5] uppercase">
-            Daily Activity
-          </p>
-          <p className="text-[16px] font-bold text-white">Every step counts.</p>
-          <p className="text-[9px] text-[#A5A5A5]">Sample daily movement overview</p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-1.5">
-          {[
-            { label: "Steps", val: "7,420", Icon: Footprints, color: "#22C55E" },
-            { label: "Calories", val: "312 kcal", Icon: Flame, color: "#FF5911" },
-            { label: "Active", val: "42 min", Icon: Zap, color: "#A855F7" },
-          ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/10 bg-[#262626] p-2.5 text-center">
-              <stat.Icon className="mx-auto mb-1 h-4 w-4" style={{ color: stat.color }} />
-              <p className="text-[11px] font-bold tabular-nums text-white">{stat.val}</p>
-              <p className="text-[7.5px] text-[#A5A5A5]">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#262626] p-3">
-          <div className="mb-2 flex items-center justify-between text-[9px]">
-            <span className="font-bold text-white">Weekly steps</span>
-            <span className="text-[#22C55E]">Goal 8,000</span>
-          </div>
-          <div className="grid h-24 grid-cols-7 items-end gap-1.5">
-            {days.map((item, idx) => (
-              <div key={`${item.d}-${idx}`} className="flex h-full flex-col items-center justify-end gap-1">
-                <div className="flex h-full w-full items-end overflow-hidden rounded-md bg-white/[0.06]">
-                  <div
-                    className={`w-full rounded-md ${idx === 4 ? "bg-[#FF5911]" : "bg-[#22C55E]/80"}`}
-                    style={{ height: `${item.h}%` }}
-                  />
-                </div>
-                <span className="text-[8px] font-semibold text-[#A5A5A5]">{item.d}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#262626] px-3 py-2.5">
-          <div className="flex items-center gap-2">
-            <Droplets className="h-4 w-4 text-[#38BDF8]" />
-            <div>
-              <p className="text-[9.5px] font-bold text-white">Hydration synced</p>
-              <p className="text-[8px] text-[#A5A5A5]">1.8 / 2.5 L logged today</p>
-            </div>
-          </div>
-          <span className="text-[9px] font-bold tabular-nums text-[#38BDF8]">72%</span>
-        </div>
-      </div>
-    </PhoneFrame>
-  );
-}
 
 export function FeatureShowcase() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="features" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="features" className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl space-y-24 px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.55 }}
-          className="mb-16 max-w-2xl space-y-4"
+          className="max-w-3xl space-y-4"
         >
           <span className="fv-caption inline-flex items-center gap-2 rounded-full border border-[#FF5911]/30 bg-[var(--fv-accent-soft)] px-3 py-1 font-semibold tracking-wider text-[#FF5911] uppercase">
-            Actual App Features
+            Six Core Capabilities
           </span>
-          <h2 className="fv-display text-[var(--fv-text)]">Everything moves together.</h2>
+          <h2 className="fv-heading text-[var(--fv-text)]">
+            Designed around how people actually train.
+          </h2>
           <p className="fv-body text-[var(--fv-muted)]">
-            Every feature below is implemented inside FitVeyra on Android — built to work calmly
-            together without forcing you to juggle five separate fitness apps.
+            Every feature below is built and verified inside the FitVeyra Android APK—presented with
+            genuine screenshots rather than generic stock imagery.
           </p>
         </motion.div>
 
-        {/* Alternating editorial showcase */}
-        <div className="space-y-20 sm:space-y-24">
-          {FEATURE_ITEMS.map((feature, index) => {
-            const mediaFirst = feature.layout === "media-left";
-            return (
-              <motion.article
-                key={feature.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.55, delay: 0.04 }}
-                className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
-              >
-                {/* Text column */}
-                <div
-                  className={`space-y-6 lg:col-span-6 ${
-                    mediaFirst ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="fv-caption font-semibold tracking-[0.12em] text-[#FF5911] uppercase">
-                      0{index + 1} · {feature.eyebrow}
-                    </span>
-                    <span className="fv-caption rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] px-3 py-0.5 font-medium text-[var(--fv-muted)]">
-                      {feature.badge}
-                    </span>
-                  </div>
+        {/* 1. Personalized workouts — Open editorial split */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="grid items-center gap-12 lg:grid-cols-12"
+        >
+          <div className="space-y-6 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                <Dumbbell className="h-5 w-5" />
+              </span>
+              <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                01 · Personalized Workouts
+              </span>
+            </div>
+            <h3 className="fv-heading text-[var(--fv-text)]">
+              Daily routines shaped to your pace and space.
+            </h3>
+            <p className="fv-body text-[var(--fv-muted)]">
+              Follow bodyweight plans adjusted for your experience level and physical comfort—with
+              step-by-step posture cues, rest timers, and full offline availability.
+            </p>
+            <div className="grid gap-3 border-t border-[var(--fv-line)] pt-5 sm:grid-cols-2">
+              {[
+                "14+ equipment-free exercises",
+                "Offline session drafts & timer",
+                "Guided schematic demonstrations",
+                "Safe limitation-aware plans",
+              ].map((pt) => (
+                <p key={pt} className="fv-caption flex items-center gap-2 font-medium text-[var(--fv-text)]">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22C55E]" />
+                  {pt}
+                </p>
+              ))}
+            </div>
+          </div>
 
-                  <h3 className="fv-heading text-[var(--fv-text)]">{feature.title}</h3>
-                  <p className="fv-body text-[var(--fv-muted)]">{feature.summary}</p>
-
-                  <ul className="space-y-3 pt-2">
-                    {feature.points.map((point) => (
-                      <li
-                        key={point}
-                        className="fv-body flex items-start gap-3 text-[var(--fv-text)]"
-                      >
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#22C55E]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Product visual column */}
-                <div
-                  className={`relative flex justify-center lg:col-span-6 ${
-                    mediaFirst ? "lg:order-1" : "lg:order-2"
-                  }`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/10 blur-[80px]"
+          <div className="group flex justify-center lg:col-span-6">
+            <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
+              <PhoneFrame label="FitVeyra Movement library workout screen">
+                <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                  <img
+                    src="/assets/screens/workout.png"
+                    alt="FitVeyra Movement library screen showing guided workout and difficulty filters"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
                   />
+                </div>
+              </PhoneFrame>
+            </div>
+          </div>
+        </motion.article>
 
-                  <div className="relative z-10 w-full max-w-[336px]">
-                    {feature.visualType === "coach-mock" ? (
-                      <CoachFeatureMock />
-                    ) : feature.visualType === "live-mock" ? (
-                      <LiveStudioFeatureMock />
-                    ) : feature.visualType === "activity-mock" ? (
-                      <ActivityFeatureMock />
-                    ) : (
-                      <PhoneFrame label={feature.alt}>
-                        <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
-                          <img
-                            src={feature.screenshot ?? ""}
-                            alt={feature.alt}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                      </PhoneFrame>
-                    )}
+        {/* 2. Fitness Coach — Full-width dark glass spotlight */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[32px] border border-[var(--fv-line)] bg-[var(--fv-surface)] p-6 sm:p-10 lg:p-12"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 right-0 h-80 w-80 rounded-full bg-[#FF5911]/12 blur-[90px]"
+          />
+          <div className="relative grid items-center gap-12 lg:grid-cols-12">
+            <div className="group flex justify-center lg:order-1 lg:col-span-5">
+              <div className="transition-transform duration-500 group-hover:scale-[1.02]">
+                <PhoneFrame label="FitVeyra Coach screen">
+                  <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                    <img
+                      src="/assets/screens/coach.png"
+                      alt="FitVeyra Coach interface with specialist role pills and sample questions"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </PhoneFrame>
+              </div>
+            </div>
+
+            <div className="space-y-6 lg:order-2 lg:col-span-7">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                  <Sparkles className="h-5 w-5" />
+                </span>
+                <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                  02 · Fitness Coach
+                </span>
+              </div>
+              <h3 className="fv-heading text-[var(--fv-text)]">
+                One conversation routed across six coaching perspectives.
+              </h3>
+              <p className="fv-body text-[var(--fv-muted)]">
+                Ask about home workouts, affordable protein ideas, or staying consistent. Questions
+                route through specialized coaching modes paired with a separate health-safety
+                review layer.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {["Auto", "Fitness Coach", "Nutrition", "Motivation", "Analytics", "Safety Review"].map(
+                  (role, idx) => (
+                    <span
+                      key={role}
+                      className={`fv-caption rounded-full px-3.5 py-1.5 font-semibold ${
+                        idx === 0
+                          ? "bg-[#FF5911] text-white"
+                          : "border border-[var(--fv-line)] bg-[var(--fv-bg)] text-[var(--fv-text)]"
+                      }`}
+                    >
+                      {role}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* 3. Smart nutrition tracking — Macro bar showcase */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="grid items-center gap-12 lg:grid-cols-12"
+        >
+          <div className="space-y-6 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                <Salad className="h-5 w-5" />
+              </span>
+              <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                03 · Smart Nutrition Tracking
+              </span>
+            </div>
+            <h3 className="fv-heading text-[var(--fv-text)]">
+              Transparent estimates you always review and edit.
+            </h3>
+            <p className="fv-body text-[var(--fv-muted)]">
+              Scan a meal with your camera or search everyday dishes, then adjust calories,
+              protein, carbohydrates, fats, and water intake before saving to your food diary.
+            </p>
+
+            {/* Animated macro rails */}
+            <div className="space-y-3 border-t border-[var(--fv-line)] pt-5">
+              {[
+                { label: "Protein", target: "78 / 100 g", pct: 78, color: "#22C55E" },
+                { label: "Carbs", target: "185 / 250 g", pct: 74, color: "#FF5911" },
+                { label: "Hydration", target: "2.0 / 2.5 L", pct: 80, color: "#38BDF8" },
+              ].map((bar) => (
+                <div key={bar.label} className="space-y-1.5">
+                  <div className="flex justify-between text-[13px] font-medium">
+                    <span className="text-[var(--fv-text)]">{bar.label}</span>
+                    <span className="tabular-nums text-[var(--fv-muted)]">{bar.target}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-[var(--fv-surface-alt)]">
+                    <motion.div
+                      initial={reduceMotion ? { width: `${bar.pct}%` } : { width: 0 }}
+                      whileInView={{ width: `${bar.pct}%` }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.75, ease: "easeOut" }}
+                      className="h-full rounded-full"
+                      style={{ backgroundColor: bar.color }}
+                    />
                   </div>
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="group flex justify-center lg:col-span-6">
+            <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
+              <PhoneFrame label="FitVeyra Smart Nutrition scan and macro screen">
+                <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                  <img
+                    src="/assets/screens/scan.png"
+                    alt="FitVeyra Nutrition Today dashboard showing macro rings and meal logging"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </PhoneFrame>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* 4. Camera-assisted movement tracking — Privacy-led asymmetric block */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="grid items-center gap-12 border-y border-[var(--fv-line)] py-16 lg:grid-cols-12"
+        >
+          <div className="group flex justify-center lg:col-span-6">
+            <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
+              <PhoneFrame label="FitVeyra on-device Movement tracking screen">
+                <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                  <img
+                    src="/assets/screens/pose.png"
+                    alt="FitVeyra Movement tracking screen with explicit consent gate and exercise chips"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </PhoneFrame>
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                <Camera className="h-5 w-5" />
+              </span>
+              <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                04 · Camera Movement Tracking
+              </span>
+            </div>
+            <h3 className="fv-heading text-[var(--fv-text)]">
+              Rep estimation processed privately on your phone.
+            </h3>
+            <p className="fv-body text-[var(--fv-muted)]">
+              Position your Android phone at hip height for optional movement awareness across
+              Squats, Pushups, Lunges, Planks, and Jumping Jacks. Camera frames stay strictly on
+              your device and are never saved or uploaded.
+            </p>
+            <div className="flex items-start gap-3 rounded-2xl border border-[#22C55E]/30 bg-[#22C55E]/10 p-4">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#22C55E]" />
+              <p className="fv-caption text-[var(--fv-text)]">
+                Explicit consent gate before the camera starts—counts estimate movement only and are
+                not medical assessments.
+              </p>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* 5. Friends, groups and challenges */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="grid items-center gap-12 lg:grid-cols-12"
+        >
+          <div className="space-y-6 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                <Users className="h-5 w-5" />
+              </span>
+              <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                05 · Friends, Groups &amp; Challenges
+              </span>
+            </div>
+            <h3 className="fv-heading text-[var(--fv-text)]">
+              Train alongside people you actually know.
+            </h3>
+            <p className="fv-body text-[var(--fv-muted)]">
+              Connect via personal friend codes or QR scans, join Duo or College groups, climb
+              friends leaderboards, and invite partners into LiveKit-powered Workout Studio calls.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <span className="fv-caption inline-flex items-center gap-2 rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] px-4 py-2 font-semibold text-[var(--fv-text)]">
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                <Video className="h-4 w-4 text-[#FF5911]" />
+                LiveKit Workout Studio ready
+              </span>
+              <span className="fv-caption inline-flex items-center gap-2 rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] px-4 py-2 font-semibold text-[var(--fv-text)]">
+                Private health stats stay hidden
+              </span>
+            </div>
+          </div>
+
+          <div className="group flex justify-center lg:col-span-6">
+            <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
+              <PhoneFrame label="FitVeyra Community and challenges screen">
+                <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                  <img
+                    src="/assets/screens/community.png"
+                    alt="FitVeyra Community screen with Friends, Groups, Challenges, and Leaderboard tabs"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </PhoneFrame>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* 6. Activity and progress analytics — Editorial wide band */}
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[32px] border border-[var(--fv-line)] bg-[var(--fv-surface)] p-6 sm:p-10 lg:p-12"
+        >
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="group flex justify-center lg:col-span-5">
+              <div className="transition-transform duration-500 group-hover:scale-[1.02]">
+                <PhoneFrame label="FitVeyra Progress analytics screen">
+                  <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
+                    <img
+                      src="/assets/screens/analytics.png"
+                      alt="FitVeyra Progress analytics screen displaying Today, This week, and This month reports"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </PhoneFrame>
+              </div>
+            </div>
+
+            <div className="space-y-6 lg:col-span-7">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
+                  <Activity className="h-5 w-5" />
+                </span>
+                <span className="fv-caption font-bold tracking-[0.14em] text-[#FF5911] uppercase">
+                  06 · Activity &amp; Progress Analytics
+                </span>
+              </div>
+              <h3 className="fv-heading text-[var(--fv-text)]">
+                Real momentum built strictly from recorded effort.
+              </h3>
+              <p className="fv-body text-[var(--fv-muted)]">
+                Track daily walking steps, active minutes, workout streaks, and nutrition averages
+                across Today, This week, and This month—merging offline SQLite logs cleanly with
+                synced records.
+              </p>
+
+              <div className="grid gap-4 border-t border-[var(--fv-line)] pt-5 sm:grid-cols-3">
+                {[
+                  { label: "Periods", val: "Day · Week · Month" },
+                  { label: "Streaks", val: "Current & Longest" },
+                  { label: "Sync Engine", val: "Local + Cloud" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <p className="fv-caption text-[var(--fv-muted)]">{stat.label}</p>
+                    <p className="fv-body font-bold text-[var(--fv-text)]">{stat.val}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.article>
       </div>
     </section>
   );

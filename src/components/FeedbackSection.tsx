@@ -1,13 +1,12 @@
-import { type ChangeEvent, type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
-  ImagePlus,
   Loader2,
   Send,
   ShieldCheck,
-  X,
 } from "lucide-react";
 import {
   AFFECTED_SCREENS,
@@ -16,118 +15,58 @@ import {
   SEVERITY_LEVELS,
   SITE_CONFIG,
 } from "../data/fitveyraData";
+import {
+  isWeb3FormsConfigured,
+  submitFitVeyraFeedback,
+} from "../lib/feedbackService";
 
 type FeedbackFormState = {
   name: string;
   email: string;
   expectReply: boolean;
   category: string;
-  performanceRating: string;
+  screen: string;
   deviceModel: string;
   androidVersion: string;
   appVersion: string;
-  screenAffected: string;
+  rating: string;
   severity: string;
-  description: string;
-  privacyConsent: boolean;
-  website: string; // Honeypot field (must stay empty)
+  message: string;
+  botcheck: string; // Honeypot field
 };
-
-type ScreenshotPayload = {
-  filename: string;
-  contentType: string;
-  base64: string;
-  sizeBytes: number;
-};
-
-const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024; // 4 MB
-const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 const INITIAL_STATE: FeedbackFormState = {
   name: "",
   email: "",
   expectReply: false,
   category: FEEDBACK_CATEGORIES[0],
-  performanceRating: "Good",
+  screen: "Home",
   deviceModel: "",
   androidVersion: "",
   appVersion: SITE_CONFIG.appVersion,
-  screenAffected: "Home",
+  rating: "Good",
   severity: "Moderate",
-  description: "",
-  privacyConsent: false,
-  website: "",
+  message: "",
+  botcheck: "",
 };
-
-function readFileAsBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === "string" ? reader.result : "";
-      const comma = result.indexOf(",");
-      resolve(comma >= 0 ? result.slice(comma + 1) : result);
-    };
-    reader.onerror = () => reject(new Error("Could not read the selected image."));
-    reader.readAsDataURL(file);
-  });
-}
 
 export function FeedbackSection() {
   const reduceMotion = useReducedMotion();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
+  const web3FormsReady = isWeb3FormsConfigured();
   const [form, setForm] = useState<FeedbackFormState>(INITIAL_STATE);
-  const [screenshot, setScreenshot] = useState<ScreenshotPayload | null>(null);
-  const [attachmentError, setAttachmentError] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [validationError, setValidationError] = useState("");
 
-  const updateField = <K extends keyof FeedbackFormState>(key: K, value: FeedbackFormState[K]) => {
+  const updateField = <K extends keyof FeedbackFormState>(
+    key: K,
+    value: FeedbackFormState[K],
+  ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (validationError) setValidationError("");
-  };
-
-  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    setAttachmentError("");
-    const file = e.target.files?.[0];
-    if (!file) {
-      setScreenshot(null);
-      return;
-    }
-
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      setAttachmentError("Please attach a PNG, JPEG, or WebP screenshot.");
-      e.target.value = "";
-      return;
-    }
-
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      setAttachmentError("Screenshot must be 4 MB or smaller.");
-      e.target.value = "";
-      return;
-    }
-
-    try {
-      const base64 = await readFileAsBase64(file);
-      setScreenshot({
-        filename: file.name.replace(/[^\w.-]/g, "_").slice(0, 80) || "screenshot.png",
-        contentType: file.type,
-        base64,
-        sizeBytes: file.size,
-      });
-    } catch {
-      setAttachmentError("Unable to read the selected screenshot.");
-      e.target.value = "";
-    }
-  };
-
-  const removeScreenshot = () => {
-    setScreenshot(null);
-    setAttachmentError("");
-    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -138,11 +77,20 @@ export function FeedbackSection() {
     setStatus("idle");
     setStatusMessage("");
 
+    if (!web3FormsReady) {
+      setStatus("error");
+      setStatusMessage(
+        "Feedback delivery is not configured yet. Please add VITE_WEB3FORMS_ACCESS_KEY in your environment settings.",
+      );
+      statusRef.current?.focus();
+      return;
+    }
+
     const trimmedEmail = form.email.trim();
-    const trimmedDescription = form.description.trim();
+    const trimmedMessage = form.message.trim();
 
     if (form.expectReply && !trimmedEmail) {
-      setValidationError("Please enter your email address if you expect a reply.");
+      setValidationError("Please enter your email address if you requested a reply.");
       return;
     }
 
@@ -151,78 +99,44 @@ export function FeedbackSection() {
       return;
     }
 
-    if (trimmedDescription.length < 10) {
-      setValidationError("Please describe your issue or suggestion in at least 10 characters.");
-      return;
-    }
-
-    if (!form.privacyConsent) {
-      setValidationError("Please agree to the privacy consent checkbox before sending feedback.");
+    if (trimmedMessage.length < 10) {
+      setValidationError("Please describe your feedback in at least 10 characters.");
       return;
     }
 
     setSubmitting(true);
+    const result = await submitFitVeyraFeedback({
+      name: form.name,
+      email: form.email,
+      expectReply: form.expectReply,
+      category: form.category,
+      screen: form.screen,
+      deviceModel: form.deviceModel,
+      androidVersion: form.androidVersion,
+      appVersion: form.appVersion,
+      rating: form.rating,
+      severity: form.severity,
+      message: form.message,
+      botcheck: form.botcheck,
+    });
+    setSubmitting(false);
 
-    try {
-      const response = await fetch("/api/feedback", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: trimmedEmail,
-          expectReply: form.expectReply,
-          category: form.category,
-          performanceRating: form.performanceRating,
-          deviceModel: form.deviceModel.trim(),
-          androidVersion: form.androidVersion.trim(),
-          appVersion: form.appVersion.trim(),
-          screenAffected: form.screenAffected,
-          severity: form.severity,
-          description: trimmedDescription,
-          privacyConsent: form.privacyConsent,
-          website: form.website,
-          screenshot: screenshot
-            ? {
-                filename: screenshot.filename,
-                contentType: screenshot.contentType,
-                content: screenshot.base64,
-              }
-            : undefined,
-        }),
-      });
-
-      const payload = (await response.json().catch(() => null)) as
-        | { ok?: boolean; error?: string }
-        | null;
-
-      if (!response.ok || !payload?.ok) {
-        setStatus("error");
-        setStatusMessage("Your feedback could not be sent. Please try again.");
-        statusRef.current?.focus();
-        return;
-      }
-
-      setStatus("success");
-      setStatusMessage(
-        "Thank you for helping us improve FitVeyra. Your feedback has been sent successfully.",
-      );
-      setForm(INITIAL_STATE);
-      removeScreenshot();
-      statusRef.current?.focus();
-    } catch {
-      // Preserve form data on network/delivery failure
+    if (!result.ok) {
+      // Preserve entered form data on failure
       setStatus("error");
-      setStatusMessage("Your feedback could not be sent. Please try again.");
+      setStatusMessage(result.errorMessage ?? "Unable to submit your feedback. Please try again.");
       statusRef.current?.focus();
-    } finally {
-      setSubmitting(false);
+      return;
     }
+
+    setStatus("success");
+    setStatusMessage("Thank you! Your feedback has been submitted successfully.");
+    setForm(INITIAL_STATE);
+    statusRef.current?.focus();
   };
 
   return (
-    <section id="feedback" className="relative py-20 sm:py-24">
+    <section id="feedback" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -232,11 +146,12 @@ export function FeedbackSection() {
           className="mb-10 space-y-4 text-center"
         >
           <span className="fv-caption inline-flex items-center rounded-full border border-[#FF5911]/30 bg-[var(--fv-accent-soft)] px-3 py-1 font-semibold tracking-wider text-[#FF5911] uppercase">
-            Direct Support Inbox
+            Customer Feedback
           </span>
-          <h2 className="fv-display text-[var(--fv-text)]">Your feedback makes us better.</h2>
+          <h2 className="fv-heading text-[var(--fv-text)]">Help us make FitVeyra better.</h2>
           <p className="fv-body mx-auto max-w-2xl text-[var(--fv-muted)]">
-            Found something slow? Something broken? Or something we should improve? Tell us.
+            Your experience matters. Tell us what works, what feels slow and what we should
+            improve.
           </p>
         </motion.div>
 
@@ -247,6 +162,27 @@ export function FeedbackSection() {
           transition={{ duration: 0.55, delay: 0.06 }}
           className="fv-surface rounded-[28px] p-6 shadow-[var(--fv-shadow)] sm:p-8 lg:p-10"
         >
+          {/* Missing Web3Forms key configuration banner */}
+          {!web3FormsReady && (
+            <div
+              role="note"
+              className="mb-6 flex items-start gap-3 rounded-2xl border border-[#FF5911]/40 bg-[#FF5911]/10 p-4 text-[var(--fv-text)]"
+            >
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5911]" />
+              <div className="space-y-1">
+                <p className="fv-caption font-bold">Web3Forms access key required</p>
+                <p className="fv-caption text-[var(--fv-muted)]">
+                  Set{" "}
+                  <code className="rounded bg-[var(--fv-surface-alt)] px-1.5 py-0.5 text-[var(--fv-text)]">
+                    VITE_WEB3FORMS_ACCESS_KEY
+                  </code>{" "}
+                  in your environment variables and redeploy to deliver submissions directly to your
+                  support inbox.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Submission status banner */}
           {(status === "success" || status === "error") && (
             <div
@@ -280,8 +216,6 @@ export function FeedbackSection() {
           )}
 
           <form
-            action="/api/feedback"
-            method="POST"
             onSubmit={handleSubmit}
             aria-labelledby="feedback-form-heading"
             noValidate
@@ -291,17 +225,17 @@ export function FeedbackSection() {
               FitVeyra customer feedback form
             </h3>
 
-            {/* Honeypot anti-spam field */}
+            {/* Web3Forms Honeypot spam protection */}
             <div className="visually-hidden" aria-hidden="true">
-              <label htmlFor="fv-website">Leave this field empty</label>
+              <label htmlFor="fv-botcheck">Leave this field empty</label>
               <input
-                id="fv-website"
-                name="website"
+                id="fv-botcheck"
+                name="botcheck"
                 type="text"
                 tabIndex={-1}
                 autoComplete="off"
-                value={form.website}
-                onChange={(e) => updateField("website", e.target.value)}
+                value={form.botcheck}
+                onChange={(e) => updateField("botcheck", e.target.value)}
               />
             </div>
 
@@ -359,18 +293,17 @@ export function FeedbackSection() {
               </div>
             </div>
 
-            {/* Expect reply checkbox */}
-            <label className="flex cursor-pointer items-center gap-3 text-[12px] text-[var(--fv-muted)]">
+            <label className="flex cursor-pointer items-center gap-3 text-[13px] text-[var(--fv-muted)]">
               <input
                 type="checkbox"
                 checked={form.expectReply}
                 onChange={(e) => updateField("expectReply", e.target.checked)}
                 className="h-4 w-4 shrink-0 rounded accent-[#FF5911]"
               />
-              <span>I would like a reply from the FitVeyra team (requires email address).</span>
+              <span>I would like a reply from FitVeyra support (requires email).</span>
             </label>
 
-            {/* Category, Screen, Severity */}
+            {/* Category, Application Section, Severity */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
                 <label
@@ -400,14 +333,14 @@ export function FeedbackSection() {
                   htmlFor="fb-screen"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  Screen affected <span className="text-[#FF5911]">*</span>
+                  Application section <span className="text-[#FF5911]">*</span>
                 </label>
                 <select
                   id="fb-screen"
-                  name="screenAffected"
+                  name="screen"
                   required
-                  value={form.screenAffected}
-                  onChange={(e) => updateField("screenAffected", e.target.value)}
+                  value={form.screen}
+                  onChange={(e) => updateField("screen", e.target.value)}
                   className="fv-input cursor-pointer"
                 >
                   {AFFECTED_SCREENS.map((item) => (
@@ -423,7 +356,7 @@ export function FeedbackSection() {
                   htmlFor="fb-severity"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  Severity <span className="text-[#FF5911]">*</span>
+                  Issue severity <span className="text-[#FF5911]">*</span>
                 </label>
                 <select
                   id="fb-severity"
@@ -442,18 +375,18 @@ export function FeedbackSection() {
               </div>
             </div>
 
-            {/* Performance rating radio pills (5 options — visible radios per accessible UX) */}
+            {/* Performance rating */}
             <fieldset className="space-y-2">
               <legend className="fv-caption font-semibold text-[var(--fv-text)]">
                 Performance rating
               </legend>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {PERFORMANCE_RATINGS.map((rating) => {
-                  const active = form.performanceRating === rating;
+                  const active = form.rating === rating;
                   return (
                     <label
                       key={rating}
-                      className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-3 text-[12px] font-semibold transition-all ${
+                      className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-3 text-[13px] font-semibold transition-all ${
                         active
                           ? "border-[#FF5911] bg-[#FF5911]/15 text-[#FF5911]"
                           : "border-[var(--fv-line)] bg-[var(--fv-bg)] text-[var(--fv-muted)] hover:border-[#FF5911]/40 hover:text-[var(--fv-text)]"
@@ -461,10 +394,10 @@ export function FeedbackSection() {
                     >
                       <input
                         type="radio"
-                        name="performanceRating"
+                        name="rating"
                         value={rating}
                         checked={active}
-                        onChange={(e) => updateField("performanceRating", e.target.value)}
+                        onChange={(e) => updateField("rating", e.target.value)}
                         className="visually-hidden"
                       />
                       <span>{rating}</span>
@@ -474,14 +407,14 @@ export function FeedbackSection() {
               </div>
             </fieldset>
 
-            {/* Device info (optional) */}
+            {/* Device info */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
                 <label
                   htmlFor="fb-device"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  Android device model{" "}
+                  Device model{" "}
                   <span className="font-normal text-[var(--fv-muted)]">(optional)</span>
                 </label>
                 <input
@@ -521,7 +454,7 @@ export function FeedbackSection() {
                   htmlFor="fb-app-version"
                   className="fv-caption block font-semibold text-[var(--fv-text)]"
                 >
-                  App version{" "}
+                  Application version{" "}
                   <span className="font-normal text-[var(--fv-muted)]">(optional)</span>
                 </label>
                 <input
@@ -547,116 +480,41 @@ export function FeedbackSection() {
                   Description <span className="text-[#FF5911]">*</span>
                 </label>
                 <span className="fv-caption tabular-nums text-[var(--fv-muted)]">
-                  {form.description.length} / 3000
+                  {form.message.length} / 3000
                 </span>
               </div>
               <textarea
                 id="fb-description"
-                name="description"
+                name="message"
                 required
                 minLength={10}
                 maxLength={3000}
                 rows={5}
-                placeholder="Describe the issue or suggestion..."
-                value={form.description}
-                onChange={(e) => updateField("description", e.target.value)}
+                placeholder="Describe what happened, the steps to reproduce it, or your suggestion..."
+                value={form.message}
+                onChange={(e) => updateField("message", e.target.value)}
                 className="fv-input resize-y"
               />
               <span className="fv-field-error">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                Please enter at least 10 characters so we can act on your feedback.
+                Please describe your feedback in at least 10 characters.
               </span>
+              <p className="fv-caption text-[var(--fv-muted)]">
+                Tip: Include which screen you were on and what you tapped—text descriptions are sent
+                directly without file attachments.
+              </p>
             </div>
 
-            {/* Optional screenshot upload */}
-            <div className="space-y-2">
-              <label
-                htmlFor="fb-screenshot"
-                className="fv-caption block font-semibold text-[var(--fv-text)]"
-              >
-                Screenshot attachment{" "}
-                <span className="font-normal text-[var(--fv-muted)]">
-                  (optional · PNG, JPEG, or WebP, max 4 MB)
-                </span>
-              </label>
-
-              {screenshot ? (
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--fv-line)] bg-[var(--fv-bg)] px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="fv-caption truncate font-semibold text-[var(--fv-text)]">
-                      {screenshot.filename}
-                    </p>
-                    <p className="fv-caption text-[var(--fv-muted)]">
-                      {Math.round(screenshot.sizeBytes / 1024)} KB attached
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={removeScreenshot}
-                    aria-label="Remove screenshot attachment"
-                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--fv-line)] text-[var(--fv-muted)] transition-colors hover:border-[#EF4444] hover:text-[#EF4444]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              ) : (
-                <label
-                  htmlFor="fb-screenshot"
-                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[var(--fv-line)] bg-[var(--fv-bg)] px-4 py-3 text-[12px] font-medium text-[var(--fv-muted)] transition-colors hover:border-[#FF5911]/60 hover:text-[var(--fv-text)]"
-                >
-                  <ImagePlus className="h-4 w-4 shrink-0 text-[#FF5911]" />
-                  <span>Choose a screenshot to include with your email report</span>
-                </label>
-              )}
-
-              <input
-                ref={fileInputRef}
-                id="fb-screenshot"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={handleFileChange}
-                className="visually-hidden"
-              />
-
-              {attachmentError && (
-                <p className="fv-caption flex items-center gap-1.5 text-[var(--fv-error-text)]">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  {attachmentError}
-                </p>
-              )}
-            </div>
-
-            {/* Privacy consent */}
-            <div className="rounded-2xl border border-[var(--fv-line)] bg-[var(--fv-bg)] p-4">
-              <label className="flex cursor-pointer items-start gap-3">
-                <input
-                  id="fb-consent"
-                  name="privacyConsent"
-                  type="checkbox"
-                  required
-                  checked={form.privacyConsent}
-                  onChange={(e) => updateField("privacyConsent", e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#FF5911]"
-                />
-                <span className="fv-caption text-[var(--fv-muted)]">
-                  I consent to sending this feedback report (and optional screenshot/email) directly
-                  to the FitVeyra support inbox for troubleshooting and product improvement.{" "}
-                  <span className="text-[#FF5911]">*</span>
-                </span>
-              </label>
-            </div>
-
-            {/* Submit row */}
             <div className="flex flex-col items-stretch justify-between gap-4 pt-2 sm:flex-row sm:items-center">
               <p className="fv-caption inline-flex items-center gap-2 text-[var(--fv-muted)]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#22C55E]" />
-                Delivered securely server-side via Resend Email API
+                Delivered via Web3Forms directly to support
               </p>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF5911] px-8 text-[16px] font-semibold text-white shadow-[0_12px_32px_rgba(255,89,17,0.3)] transition-all hover:bg-[#E64C09] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF5911] px-8 text-[16px] font-semibold text-white shadow-[0_12px_32px_rgba(255,89,17,0.3)] transition-all hover:scale-[1.02] hover:bg-[#E64C09] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {submitting ? (
                   <>
@@ -666,7 +524,7 @@ export function FeedbackSection() {
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    Send Feedback
+                    Submit Feedback
                   </>
                 )}
               </button>

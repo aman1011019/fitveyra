@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "features", label: "Features" },
   { id: "experience", label: "Experience" },
+  { id: "features", label: "Features" },
+  { id: "demo", label: "Demo" },
   { id: "feedback", label: "Feedback" },
 ] as const;
 
@@ -16,18 +17,26 @@ export function Navbar({
   isDark: boolean;
   onToggleTheme: () => void;
 }) {
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -51,13 +60,16 @@ export function Navbar({
     return () => observer.disconnect();
   }, []);
 
-  const handleNavClick = () => setMenuOpen(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header
+    <motion.header
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "fv-glass border-x-0 border-t-0 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
+          ? "fv-glass border-x-0 border-t-0 shadow-[0_8px_32px_rgba(0,0,0,0.14)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -65,8 +77,8 @@ export function Navbar({
         {/* Brand */}
         <a
           href="#home"
-          onClick={handleNavClick}
-          className="group flex items-center gap-2 rounded-xl pr-2 transition-opacity hover:opacity-90"
+          onClick={closeMenu}
+          className="group flex items-center gap-2.5 rounded-xl pr-2 transition-opacity hover:opacity-90"
         >
           <span className="fv-logo-tile flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1">
             <img
@@ -82,8 +94,8 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+        {/* Desktop navigation with animated underline */}
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id;
             return (
@@ -91,20 +103,20 @@ export function Navbar({
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative rounded-full px-4 py-2 text-[16px] font-medium transition-colors ${
+                className={`relative px-4 py-2 text-[15px] font-medium transition-colors ${
                   isActive
                     ? "text-[var(--fv-text)]"
                     : "text-[var(--fv-muted)] hover:text-[var(--fv-text)]"
                 }`}
               >
+                {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-[var(--fv-surface)] ring-1 ring-[var(--fv-line)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    layoutId="nav-active-underline"
+                    className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[#FF5911]"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
-                {item.label}
               </a>
             );
           })}
@@ -117,14 +129,14 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] text-[var(--fv-text)] transition-colors hover:border-[#FF5911]/50"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--fv-line)] bg-[var(--fv-surface)] text-[var(--fv-text)] transition-all hover:scale-105 hover:border-[#FF5911]/50"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <a
             href="#download"
-            className="hidden h-10 items-center gap-2 rounded-full bg-[#FF5911] px-4 text-[12px] font-semibold tracking-wide text-white transition-all hover:bg-[#E64C09] active:scale-[0.98] sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-full bg-[#FF5911] px-4 text-[13px] font-semibold tracking-wide text-white transition-all hover:scale-[1.03] hover:bg-[#E64C09] active:scale-[0.98] sm:inline-flex"
           >
             <Download className="h-4 w-4" />
             Download App
@@ -143,25 +155,25 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Opaque Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="mx-4 mb-4 rounded-2xl border border-[var(--fv-line)] bg-[var(--fv-surface)] p-4 shadow-2xl md:hidden"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-2">
+            <nav aria-label="Mobile" className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive = active === item.id;
                 return (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={handleNavClick}
+                    onClick={closeMenu}
                     aria-current={isActive ? "true" : undefined}
                     className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-[16px] font-medium transition-colors ${
                       isActive
@@ -176,7 +188,7 @@ export function Navbar({
               })}
               <a
                 href="#download"
-                onClick={handleNavClick}
+                onClick={closeMenu}
                 className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF5911] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#E64C09]"
               >
                 <Download className="h-4 w-4" />
@@ -186,6 +198,6 @@ export function Navbar({
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

@@ -39,6 +39,10 @@ export function StickFigure({
     const maxIdx = frames.length - 1;
 
     const tick = (ts: number) => {
+      if (document.hidden) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       if (start === null) start = ts;
       const cycle = ((ts - start) % duration) / duration;
       // Smooth sine-eased forward pass
