@@ -462,7 +462,7 @@ export function HeroSection() {
       {/* Scroll indicator caption */}
       <div className="mx-auto mt-12 flex max-w-6xl items-center justify-center px-4">
         <p className="fv-caption text-center text-[var(--fv-muted)]">
-          Preview UI uses sample demonstration values · Based on the latest FitVeyra v1.1.0 Android Home screen
+          Preview UI uses sample demonstration values · Based on the latest FitVeyra v1.0.0 Android Home screen
         </p>
       </div>
     </section>

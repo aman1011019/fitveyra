@@ -392,7 +392,10 @@ export const FEATURE_ITEMS = [
 ];
 
 export const SITE_CONFIG = {
-  apkUrl: (import.meta.env.VITE_FITVEYRA_APK_URL ?? "").trim(),
-  appVersion: (import.meta.env.VITE_FITVEYRA_APP_VERSION ?? "1.1.0").trim() || "1.1.0",
+  apkUrl: (
+    import.meta.env.VITE_FITVEYRA_APK_URL ??
+    "https://github.com/aman1011019/fitveyra/raw/refs/heads/apk/FitVeyra.apk"
+  ).trim(),
+  appVersion: (import.meta.env.VITE_FITVEYRA_APP_VERSION ?? "1.0.0").trim() || "1.0.0",
   supportEmail: (import.meta.env.VITE_FITVEYRA_SUPPORT_EMAIL ?? "").trim(),
 };

@@ -17,8 +17,8 @@ Production-ready promotional website for the **FitVeyra** Android fitness app â€
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `VITE_FITVEYRA_APK_URL` | Optional | Real HTTPS download URL for the Android APK. Leave empty to show `"Coming soon"`. |
-| `VITE_FITVEYRA_APP_VERSION` | Optional | Displayed app version (defaults to `1.1.0`). |
+| `VITE_FITVEYRA_APK_URL` | Optional | Real HTTPS download URL for the Android APK (defaults to the `apk` branch release). |
+| `VITE_FITVEYRA_APP_VERSION` | Optional | Displayed app version (defaults to `1.0.0`). |
 | `VITE_FITVEYRA_SUPPORT_EMAIL` | Optional | Public support email displayed in the Footer. |
 | `VITE_FITVEYRA_SITE_URL` | Optional | Canonical site URL reference. |
 

@@ -529,7 +529,7 @@ export function FeedbackSection() {
                   name="appVersion"
                   type="text"
                   maxLength={40}
-                  placeholder="e.g. 1.1.0"
+                  placeholder="e.g. 1.0.0"
                   value={form.appVersion}
                   onChange={(e) => updateField("appVersion", e.target.value)}
                   className="fv-input"
