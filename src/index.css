@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+/*
+ * FitVeyra Semantic Design Tokens
+ * Strict 8-point spacing scale and strict 4-size typography scale (32 / 24 / 16 / 12).
+ * Follows system preference by default and adapts seamlessly to explicit light/dark override.
+ */
+:root {
+  color-scheme: light dark;
+
+  --fv-bg-light: #F6F6F6;
+  --fv-bg-dark: #1E1E1E;
+  --fv-surface-light: #FFFFFF;
+  --fv-surface-dark: #262626;
+  --fv-surface-alt-light: #EFEFED;
+  --fv-surface-alt-dark: #222222;
+  --fv-elevated-light: #FFFFFF;
+  --fv-elevated-dark: #2D2D2D;
+  --fv-text-light: #1E1E1E;
+  --fv-text-dark: #F6F6F6;
+  --fv-muted-light: #686868;
+  --fv-muted-dark: #A5A5A5;
+  --fv-line-light: rgba(30, 30, 30, 0.10);
+  --fv-line-dark: rgba(246, 246, 246, 0.10);
+  --fv-glass-light: rgba(255, 255, 255, 0.72);
+  --fv-glass-dark: rgba(38, 38, 38, 0.72);
+  --fv-glass-border-light: rgba(30, 30, 30, 0.08);
+  --fv-glass-border-dark: rgba(246, 246, 246, 0.10);
+  --fv-accent: #FF5911;
+  --fv-accent-hover: #E64C09;
+  --fv-accent-soft-light: rgba(255, 89, 17, 0.11);
+  --fv-accent-soft-dark: rgba(255, 89, 17, 0.16);
+  --fv-success: #22C55E;
+  --fv-error: #EF4444;
+  --fv-error-text-light: #B91C1C;
+  --fv-error-text-dark: #FCA5A5;
+  --fv-success-text-light: #15803D;
+  --fv-success-text-dark: #86EFAC;
+
+  /* Resolved tokens with fallback for older browsers */
+  --fv-bg: var(--fv-bg-light);
+  --fv-surface: var(--fv-surface-light);
+  --fv-surface-alt: var(--fv-surface-alt-light);
+  --fv-elevated: var(--fv-elevated-light);
+  --fv-text: var(--fv-text-light);
+  --fv-muted: var(--fv-muted-light);
+  --fv-line: var(--fv-line-light);
+  --fv-glass: var(--fv-glass-light);
+  --fv-glass-border: var(--fv-glass-border-light);
+  --fv-accent-soft: var(--fv-accent-soft-light);
+  --fv-error-text: var(--fv-error-text-light);
+  --fv-success-text: var(--fv-success-text-light);
+  --fv-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+
+  --fv-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --fv-font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Typography scale: strictly 32 / 24 / 16 / 12 */
+  --text-display: 2rem;    /* 32px */
+  --text-heading: 1.5rem;  /* 24px */
+  --text-body: 1rem;       /* 16px */
+  --text-caption: 0.75rem; /* 12px */
+
+  /* Fallbacks for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --fv-bg: var(--fv-bg-dark);
+    --fv-surface: var(--fv-surface-dark);
+    --fv-surface-alt: var(--fv-surface-alt-dark);
+    --fv-elevated: var(--fv-elevated-dark);
+    --fv-text: var(--fv-text-dark);
+    --fv-muted: var(--fv-muted-dark);
+    --fv-line: var(--fv-line-dark);
+    --fv-glass: var(--fv-glass-dark);
+    --fv-glass-border: var(--fv-glass-border-dark);
+    --fv-accent-soft: var(--fv-accent-soft-dark);
+    --fv-error-text: var(--fv-error-text-dark);
+    --fv-success-text: var(--fv-success-text-dark);
+    --fv-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Modern light-dark() automatic binding */
+  @supports (color: light-dark(white, black)) {
+    --fv-bg: light-dark(var(--fv-bg-light), var(--fv-bg-dark));
+    --fv-surface: light-dark(var(--fv-surface-light), var(--fv-surface-dark));
+    --fv-surface-alt: light-dark(var(--fv-surface-alt-light), var(--fv-surface-alt-dark));
+    --fv-elevated: light-dark(var(--fv-elevated-light), var(--fv-elevated-dark));
+    --fv-text: light-dark(var(--fv-text-light), var(--fv-text-dark));
+    --fv-muted: light-dark(var(--fv-muted-light), var(--fv-muted-dark));
+    --fv-line: light-dark(var(--fv-line-light), var(--fv-line-dark));
+    --fv-glass: light-dark(var(--fv-glass-light), var(--fv-glass-dark));
+    --fv-glass-border: light-dark(var(--fv-glass-border-light), var(--fv-glass-border-dark));
+    --fv-accent-soft: light-dark(var(--fv-accent-soft-light), var(--fv-accent-soft-dark));
+    --fv-error-text: light-dark(var(--fv-error-text-light), var(--fv-error-text-dark));
+    --fv-success-text: light-dark(var(--fv-success-text-light), var(--fv-success-text-dark));
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]),
+  &[data-theme="dark"] {
+    color-scheme: dark;
+    --fv-shadow: 0 24px 64px rgba(0, 0, 0, 0.44);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]),
+  &[data-theme="light"] {
+    color-scheme: light;
+    --fv-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+  }
+
+  accent-color: var(--fv-accent);
+  scrollbar-color: var(--fv-muted) transparent;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--fv-bg);
+    color: var(--fv-text);
+    font-family: var(--fv-font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fv-bg);
+    color: var(--fv-text);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: rgba(255, 89, 17, 0.26);
+    color: var(--fv-text);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--fv-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Strictly enforced 4-size FitVeyra typography helpers */
+.fv-display {
+  font-family: var(--fv-font-display);
+  font-size: var(--text-display);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.fv-heading {
+  font-family: var(--fv-font-display);
+  font-size: var(--text-heading);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.fv-body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.fv-caption {
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+/* Layered glass surface */
+.fv-glass {
+  background: var(--fv-glass);
+  border: 1px solid var(--fv-glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.fv-surface {
+  background: var(--fv-surface);
+  border: 1px solid var(--fv-line);
+}
+
+/* Ambient orange glow (subtle, compositor-safe) */
+.fv-ambient-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    rgba(255, 89, 17, 0.18),
+    rgba(255, 89, 17, 0.05) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+/* Form controls (accessible, high-contrast, post-interaction validation) */
+.fv-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--fv-line);
+  background: var(--fv-bg);
+  color: var(--fv-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.fv-input::placeholder {
+  color: var(--fv-muted);
+}
+
+.fv-input:hover {
+  border-color: color-mix(in oklab, var(--fv-text) 28%, transparent);
+}
+
+.fv-input:focus {
+  border-color: var(--fv-accent);
+  box-shadow: 0 0 0 3px rgba(255, 89, 17, 0.16);
+  outline: none;
+}
+
+.fv-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--fv-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.fv-input:is(:user-valid, .user-valid-fallback):not(:placeholder-shown) {
+  border-color: color-mix(in oklab, var(--fv-success) 65%, var(--fv-line));
+}
+
+.fv-field-error {
+  display: none;
+  color: var(--fv-error-text);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.fv-input:is(:user-invalid, .user-invalid-fallback) + .fv-field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Native scrollbar fallback for WebKit/Blink */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--fv-muted);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Subtle orbit animation for the hero athlete ring */
+@keyframes fv-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fv-orbit-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fv-orbit 7s linear infinite;
+  }
+}
+
+@keyframes fv-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.fv-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fv-float 4.8s ease-in-out infinite;
+  }
+}
+
+.fv-float-delayed {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fv-float 5.4s ease-in-out 1.1s infinite;
+  }
+}
+
+/* Ensure crisp dark logo mark box adapts elegantly in both themes */
+.fv-logo-tile {
+  background-color: #0D0D0D;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Phone chassis realistic frame */
+.fv-phone-shell {
+  background: linear-gradient(155deg, #323232 0%, #161616 45%, #0E0E0E 100%);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 1px 0 rgba(255, 255, 255, 0.22) inset;
+}
+
+/* Dialog backdrop styling */
+dialog.fv-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+}

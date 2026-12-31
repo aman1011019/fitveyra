@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem("fitveyra-color-scheme");
+        if (stored === "light" || stored === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.documentElement.dataset.theme = stored;
+        } else {
+          document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+      } catch (e) {}
+    </script>
+    <title>FitVeyra — Move Better. Live Stronger. Grow Together.</title>
+    <meta
+      name="description"
+      content="FitVeyra is your Android fitness companion for personalized workouts, coaching, smart nutrition, camera-assisted movement tracking, live sessions, community challenges, and progress analytics."
+    />
+    <meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F6F6" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FitVeyra — Move Better. Live Stronger. Grow Together." />
+    <meta
+      property="og:description"
+      content="Personalized workouts, smart nutrition, movement tracking, live video workouts, community challenges, and progress analytics in one Android app."
+    />
+    <meta property="og:image" content="/assets/brand/fitveyra-logo.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FitVeyra — Move Better. Live Stronger. Grow Together." />
+    <meta
+      name="twitter:description"
+      content="Your space for movement, nutrition, motivation, and shared progress on Android."
+    />
+    <meta name="twitter:image" content="/assets/brand/fitveyra-logo.png" />
+
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/brand/fitveyra-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
