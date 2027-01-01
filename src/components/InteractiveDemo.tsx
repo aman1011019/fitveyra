@@ -587,15 +587,15 @@ export function InteractiveDemo() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="demo" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
+    <section id="demo" className="relative overflow-x-clip pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/8 blur-[110px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-full max-w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/8 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <span className="fv-caption inline-flex items-center gap-2 rounded-full border border-[#FF5911]/30 bg-[var(--fv-accent-soft)] px-3 py-1 font-semibold tracking-wider text-[#FF5911] uppercase">
               Frontend-Only Interactive Demo
             </span>
@@ -648,7 +648,7 @@ export function InteractiveDemo() {
             </p>
           </div>
 
-          <div className="flex justify-center lg:col-span-6">
+          <div className="flex min-w-0 justify-center lg:col-span-6">
             <PhoneFrame label="Interactive FitVeyra smartphone demonstration">
               <div className="flex min-h-[500px] flex-col justify-between bg-[#1E1E1E]">
                 <div className="flex-1 overflow-hidden">

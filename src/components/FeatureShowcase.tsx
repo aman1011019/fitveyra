@@ -16,7 +16,7 @@ export function FeatureShowcase() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="features" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
+    <section id="features" className="relative overflow-x-clip pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-6xl space-y-24 px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <motion.div
@@ -46,7 +46,7 @@ export function FeatureShowcase() {
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 lg:grid-cols-12"
         >
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6 min-w-0">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                 <Dumbbell className="h-5 w-5" />
@@ -77,7 +77,7 @@ export function FeatureShowcase() {
             </div>
           </div>
 
-          <div className="group flex justify-center lg:col-span-6">
+          <div className="group flex justify-center lg:col-span-6 min-w-0">
             <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
               <PhoneFrame label="FitVeyra Movement library workout screen">
                 <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -106,7 +106,7 @@ export function FeatureShowcase() {
             className="pointer-events-none absolute -top-20 right-0 h-80 w-80 rounded-full bg-[#FF5911]/12 blur-[90px]"
           />
           <div className="relative grid items-center gap-12 lg:grid-cols-12">
-            <div className="group flex justify-center lg:order-1 lg:col-span-5">
+            <div className="group flex justify-center lg:order-1 lg:col-span-5 min-w-0">
               <div className="transition-transform duration-500 group-hover:scale-[1.02]">
                 <PhoneFrame label="FitVeyra Coach screen">
                   <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -121,7 +121,7 @@ export function FeatureShowcase() {
               </div>
             </div>
 
-            <div className="space-y-6 lg:order-2 lg:col-span-7">
+            <div className="space-y-6 lg:order-2 lg:col-span-7 min-w-0">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                   <Sparkles className="h-5 w-5" />
@@ -166,7 +166,7 @@ export function FeatureShowcase() {
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 lg:grid-cols-12"
         >
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6 min-w-0">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                 <Salad className="h-5 w-5" />
@@ -210,7 +210,7 @@ export function FeatureShowcase() {
             </div>
           </div>
 
-          <div className="group flex justify-center lg:col-span-6">
+          <div className="group flex justify-center lg:col-span-6 min-w-0">
             <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
               <PhoneFrame label="FitVeyra Smart Nutrition scan and macro screen">
                 <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -234,7 +234,7 @@ export function FeatureShowcase() {
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 border-y border-[var(--fv-line)] py-16 lg:grid-cols-12"
         >
-          <div className="group flex justify-center lg:col-span-6">
+          <div className="group flex justify-center lg:col-span-6 min-w-0">
             <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
               <PhoneFrame label="FitVeyra on-device Movement tracking screen">
                 <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -249,7 +249,7 @@ export function FeatureShowcase() {
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6 min-w-0">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                 <Camera className="h-5 w-5" />
@@ -284,7 +284,7 @@ export function FeatureShowcase() {
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 lg:grid-cols-12"
         >
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6 min-w-0">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                 <Users className="h-5 w-5" />
@@ -312,7 +312,7 @@ export function FeatureShowcase() {
             </div>
           </div>
 
-          <div className="group flex justify-center lg:col-span-6">
+          <div className="group flex justify-center lg:col-span-6 min-w-0">
             <div className="transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
               <PhoneFrame label="FitVeyra Community and challenges screen">
                 <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -337,7 +337,7 @@ export function FeatureShowcase() {
           className="relative overflow-hidden rounded-[32px] border border-[var(--fv-line)] bg-[var(--fv-surface)] p-6 sm:p-10 lg:p-12"
         >
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="group flex justify-center lg:col-span-5">
+            <div className="group flex justify-center lg:col-span-5 min-w-0">
               <div className="transition-transform duration-500 group-hover:scale-[1.02]">
                 <PhoneFrame label="FitVeyra Progress analytics screen">
                   <div className="relative aspect-[9/18.2] w-full overflow-hidden bg-[#1E1E1E]">
@@ -352,7 +352,7 @@ export function FeatureShowcase() {
               </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-7">
+            <div className="space-y-6 lg:col-span-7 min-w-0">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--fv-accent-soft)] text-[#FF5911]">
                   <Activity className="h-5 w-5" />

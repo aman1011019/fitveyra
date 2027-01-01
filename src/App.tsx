@@ -35,7 +35,7 @@ export default function App() {
 
       <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
 
-      <main id="main-content">
+      <main id="main-content" className="overflow-x-clip">
         <HeroSection />
         <MarqueeStrip />
         <ProductExperience />

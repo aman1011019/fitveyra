@@ -124,17 +124,18 @@ export function HeroSection() {
       className="relative overflow-x-clip pt-24 pb-16 sm:pt-32 sm:pb-24"
     >
       {/* 2. Subtle orange ambient light emerging behind center */}
-      <motion.div
-        aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
-        className="fv-ambient-glow absolute -top-20 left-1/2 h-[600px] w-[1120px]"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="fv-ambient-glow absolute -top-20 left-1/2 h-[540px] w-full max-w-[1120px]"
+        />
+      </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left editorial column */}
-        <div className="flex flex-col items-start gap-6 lg:col-span-6">
+        <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-6">
           {/* 3. FitVeyra logo reveal */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, scale: 0.86 }}
@@ -204,10 +205,10 @@ export function HeroSection() {
         </div>
 
         {/* 6. Spring-based Smartphone Mockup + 7. Floating Fitness Stats */}
-        <div className="relative flex flex-col items-center lg:col-span-6">
+        <div className="relative flex min-w-0 flex-col items-center lg:col-span-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/16 blur-[96px]"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/16 blur-[88px] sm:h-[420px] sm:w-[420px]"
           />
 
           <motion.div

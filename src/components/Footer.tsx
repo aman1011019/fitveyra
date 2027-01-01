@@ -18,7 +18,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--fv-line)] bg-[var(--fv-surface)]">
+    <footer className="overflow-x-clip border-t border-[var(--fv-line)] bg-[var(--fv-surface)]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">

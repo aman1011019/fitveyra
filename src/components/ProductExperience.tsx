@@ -10,7 +10,7 @@ export function ProductExperience() {
   const active = PRODUCT_SCREENS[selectedIdx];
 
   return (
-    <section id="experience" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
+    <section id="experience" className="relative overflow-x-clip pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -34,7 +34,7 @@ export function ProductExperience() {
 
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left: Screen selector + details */}
-          <div className="space-y-8 lg:col-span-6">
+          <div className="min-w-0 space-y-8 lg:col-span-6">
             <div
               role="tablist"
               aria-label="Actual FitVeyra APK screenshots"
@@ -91,10 +91,10 @@ export function ProductExperience() {
           </div>
 
           {/* Right: Large Phone Mockup switching real screenshots */}
-          <div className="relative flex justify-center lg:col-span-6">
+          <div className="relative flex min-w-0 justify-center lg:col-span-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/14 blur-[92px]"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5911]/14 blur-[84px] sm:h-[380px] sm:w-[380px]"
             />
 
             <PhoneFrame

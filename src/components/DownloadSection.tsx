@@ -60,7 +60,7 @@ export function DownloadSection() {
   };
 
   return (
-    <section id="download" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
+    <section id="download" className="relative overflow-x-clip pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -76,7 +76,7 @@ export function DownloadSection() {
 
           <div className="relative grid items-center gap-12 lg:grid-cols-12">
             {/* Left column */}
-            <div className="space-y-6 lg:col-span-7">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="fv-logo-tile flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl p-1">
                   <img
@@ -176,7 +176,7 @@ export function DownloadSection() {
             </div>
 
             {/* Right column: QR Code */}
-            <div className="flex flex-col items-center lg:col-span-5">
+            <div className="flex min-w-0 flex-col items-center lg:col-span-5">
               <div className="fv-glass flex w-full max-w-[308px] flex-col items-center gap-4 rounded-[28px] p-6 text-center shadow-lg">
                 <div className="flex h-[208px] w-[208px] items-center justify-center rounded-2xl border border-[var(--fv-line)] bg-white p-4">
                   {hasRealApk ? (

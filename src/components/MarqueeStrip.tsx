@@ -9,10 +9,10 @@ export function MarqueeStrip() {
   return (
     <div
       aria-label="FitVeyra pillars"
-      className="fv-marquee-group relative border-y border-[var(--fv-line)] bg-[var(--fv-surface)]/70 py-4"
+      className="fv-marquee-group relative overflow-hidden border-y border-[var(--fv-line)] bg-[var(--fv-surface)]/70 py-4"
     >
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <div className="flex-1 overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-hidden">
           <div className="fv-marquee-track" data-paused={paused ? "true" : "false"}>
             {[0, 1, 2, 3].map((idx) => (
               <span

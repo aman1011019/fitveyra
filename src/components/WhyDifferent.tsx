@@ -45,7 +45,7 @@ export function WhyDifferent() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative py-20 sm:py-28">
+    <section className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[32px] border border-[var(--fv-line)] bg-[var(--fv-surface)] p-6 sm:p-10 lg:p-14">
           <div
@@ -59,7 +59,7 @@ export function WhyDifferent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55 }}
-              className="space-y-6 lg:col-span-5"
+              className="min-w-0 space-y-6 lg:col-span-5"
             >
               <span className="fv-caption inline-flex items-center rounded-full border border-[#FF5911]/30 bg-[var(--fv-accent-soft)] px-3 py-1 font-semibold tracking-wider text-[#FF5911] uppercase">
                 Why FitVeyra
@@ -89,7 +89,7 @@ export function WhyDifferent() {
               </div>
             </motion.div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid min-w-0 gap-6 sm:grid-cols-2 lg:col-span-7">
               {PILLARS.map((pillar, index) => (
                 <motion.div
                   key={pillar.title}

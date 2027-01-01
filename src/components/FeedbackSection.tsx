@@ -136,7 +136,7 @@ export function FeedbackSection() {
   };
 
   return (
-    <section id="feedback" className="relative pt-20 pb-16 sm:pt-24 sm:pb-24">
+    <section id="feedback" className="relative overflow-x-clip pt-20 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
