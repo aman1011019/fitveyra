@@ -22,7 +22,7 @@ Configure these in `.env` (for local development) or under **Cloudflare Pages â†
 | `VITE_FITVEYRA_APK_URL` | Optional | Direct APK download URL (defaults to `https://github.com/aman1011019/fitveyra/raw/refs/heads/apk/FitVeyra.apk`) |
 | `VITE_FITVEYRA_APP_VERSION` | Optional | Displayed version (defaults to `1.0.0`) |
 | `VITE_FITVEYRA_SUPPORT_EMAIL` | Optional | Public support email displayed in the Footer |
-| `VITE_FITVEYRA_SITE_URL` | Optional | Canonical site URL reference (`https://fitveyra-web.pages.dev`) |
+| `VITE_FITVEYRA_SITE_URL` | Optional | Canonical site URL reference (`https://fitveyra.indevs.in`) |
 
 > Never commit real `.env` files to Git.
 
